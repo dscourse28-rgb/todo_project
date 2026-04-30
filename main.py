@@ -8,12 +8,14 @@ def show_menu():
     print("2. Add Task")
     print("3. Mark Task Done")
     print("4. Delete Task")
-    print("5. Exit")
+    print("5. Search Task")
+    print("6. Clear All Tasks")
+    print("7. Exit")
 
 
 def main():
     raw_tasks = load_tasks()
-    tasks = [Task(title, completed) for title, completed in raw_tasks]
+    tasks = [Task(*task) for task in raw_tasks]
 
     while True:
         show_menu()
@@ -27,7 +29,8 @@ def main():
 
         elif choice == "2":
             title = input("Enter task: ")
-            tasks.append(Task(title))
+            priority = input("Enter priority (High/Low): ")
+            tasks.append(Task(title, priority=priority))
 
         elif choice == "3":
             index = int(input("Enter task number: ")) - 1
@@ -40,6 +43,18 @@ def main():
                 tasks.pop(index)
 
         elif choice == "5":
+            keyword = input("Enter keyword to search: ")
+            for task in tasks:
+                if keyword.lower() in task.title.lower():
+                    print(task)
+
+        elif choice == "6":
+            confirm = input("Are you sure? (yes/no): ")
+            if confirm.lower() == "yes":
+                tasks.clear()
+                print("All tasks deleted!")
+
+        elif choice == "7":
             save_tasks(tasks)
             print("Tasks saved. Goodbye!")
             break
